@@ -1,0 +1,34 @@
+name: Zippto Streamlit Health Check
+
+on:
+  schedule:
+    # Run every 6 hours (UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify STREAMLIT_APP_URL variable is configured
+        env:
+          STREAMLIT_APP_URL: ${{ vars.STREAMLIT_APP_URL }}
+        run: |
+          if [ -z "${STREAMLIT_APP_URL}" ]; then
+            echo "[FAILURE] Repository variable STREAMLIT_APP_URL is not configured."
+            echo "Set it under: Settings -> Secrets and variables -> Actions -> Variables -> New repository variable."
+            exit 1
+          fi
+
+      - name: Run Streamlit health check
+        env:
+          STREAMLIT_APP_URL: ${{ vars.STREAMLIT_APP_URL }}
+        run: python scripts/health_check.py

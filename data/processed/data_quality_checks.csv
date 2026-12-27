@@ -1,0 +1,7 @@
+issue,raw_rows,rows_affected,after_dedup_rows,fix
+duplicate order rows,340249,3702,336547,deduplicate by order_id; retain separate -R refund IDs
+UTC-stamped timestamps,340249,102224,101137,convert Z timestamps UTC -> Asia/Kolkata; naive timestamps remain IST
+city spelling/case normalization,340249,102359,101238,map aliases and case variants to four canonical cities
+test orders,340249,917,900,exclude is_test=true from analysis
+refund rows,340249,10128,10005,preserve negative -R rows and link to base order_id
+cancelled rows,340249,8793,8691,exclude from delivered-order analysis

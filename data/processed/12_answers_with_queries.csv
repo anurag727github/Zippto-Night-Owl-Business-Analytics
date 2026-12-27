@@ -1,0 +1,13 @@
+question,answer,query
+1,"316,981 delivered orders",SELECT COUNT(*) FROM clean_delivered_orders;
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52","SELECT city, SUM(gmv + refund_gmv) AS net_gmv FROM since_launch_orders GROUP BY city ORDER BY net_gmv DESC;"
+3,16.89%,SELECT 100.0*SUM(CASE WHEN hour BETWEEN 0 AND 3 THEN 1 ELSE 0 END)/COUNT(*) FROM since_launch_orders;
+4,Night ₹475.08; day ₹575.30,"SELECT CASE WHEN hour BETWEEN 0 AND 3 THEN 'night' ELSE 'day' END band, AVG(gmv) FROM since_launch_orders GROUP BY band;"
+5,Night 80.31%; day 66.58%,"SELECT band, 100.0*AVG(CASE WHEN delivered_minutes<=promised_minutes THEN 1.0 ELSE 0.0 END) FROM since_launch_orders GROUP BY band;"
+6,Night ₹-24.36/order; day ₹94.88/order,"SELECT band, (SUM(net_revenue-rider_cost-packaging_cost-store_cost_alloc)-empty_store_night_cost)/COUNT(*) FROM since_launch_orders GROUP BY band;"
+7,Hyderabad (₹-54.67/night order),"SELECT city, (SUM(net_revenue-rider_cost-packaging_cost)-night_store_cost_for_all_city_store_nights)/COUNT(*) FROM night_orders GROUP BY city ORDER BY 2 ASC LIMIT 1;"
+8,"85.72% (7,687/8,968 night customers)","WITH c AS (SELECT customer_id, COUNT(*) n FROM since_launch_orders WHERE hour BETWEEN 0 AND 3 GROUP BY customer_id) SELECT 100.0*AVG(CASE WHEN n>=2 THEN 1.0 ELSE 0.0 END) FROM c;"
+9,Night 2.72%; day 1.81%,"SELECT band, 100.0*(-SUM(refund_gmv))/SUM(gmv) FROM since_launch_orders GROUP BY band;"
+10,"3,702 duplicate order rows removed",SELECT COUNT(*)-COUNT(DISTINCT order_id) FROM raw_orders;
+11,"102,224 raw rows stamped UTC","SELECT COUNT(*) FROM raw_orders WHERE RIGHT(created_at,1)='Z';"
+12,Free 0.7467; control 0.6501 night orders/assigned user; lift 14.85%,"SELECT experiment_group, SUM(night_orders)*1.0/COUNT(*) FROM experiment_user_metrics GROUP BY experiment_group;"

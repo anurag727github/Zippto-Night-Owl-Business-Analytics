@@ -1,0 +1,151 @@
+{
+  "raw_rows": 340249,
+  "duplicate_rows_removed": 3702,
+  "utc_raw_rows": 102224,
+  "raw_test_rows": 917,
+  "deduplicated_test_rows": 900,
+  "delivered_test_rows_removed": 870,
+  "raw_status_counts": {
+    "DELIVERED": 321328,
+    "REFUNDED": 10128,
+    "CANCELLED": 8793
+  },
+  "deduplicated_status_counts": {
+    "DELIVERED": 317851,
+    "REFUNDED": 10005,
+    "CANCELLED": 8691
+  },
+  "city_spellings_changed_raw_rows": 102359,
+  "deduplicated_rows": 336547,
+  "clean_delivered_orders": 316981,
+  "since_launch_delivered_orders": 173726,
+  "since_launch_night_orders": 29343,
+  "since_launch_day_orders": 144383,
+  "night_share_pct": 16.890390615106547,
+  "night_aov": 475.07597246361996,
+  "day_aov": 575.3007707278558,
+  "night_on_time_pct": 80.31216985311659,
+  "day_on_time_pct": 66.58401612378188,
+  "night_cm_per_order": -24.363325195106157,
+  "day_cm_per_order": 94.88292634312904,
+  "night_store_cost_total": 2060800.0,
+  "night_store_count": 16,
+  "calendar_nights": 56,
+  "empty_store_nights": 0,
+  "night_repeat_rate_pct": 85.71587867975022,
+  "night_refund_rate_pct": 2.718752410706824,
+  "day_refund_rate_pct": 1.8103980846462955,
+  "experiment": {
+    "free_users": 21098,
+    "control_users": 20902,
+    "free_night_orders_per_user": 0.74670584889563,
+    "control_night_orders_per_user": 0.6501291742416994,
+    "lift_pct": 14.854997818945147,
+    "primary_difference_ci": {
+      "difference": 0.0965766746539306,
+      "ci_low": 0.06696001601422705,
+      "ci_high": 0.12619333329363416,
+      "p_value": 1.6609750493178342e-10
+    },
+    "night_buyer_rate_free": 0.21528106929566784,
+    "night_buyer_rate_control": 0.2117500717634676,
+    "night_buyer_rate_diff_ci": [
+      -0.004307193715275033,
+      0.011369188779675505
+    ],
+    "all_order_conversion_free": 0.894966347521092,
+    "all_order_conversion_control": 0.8945555449239307,
+    "all_order_conversion_diff_ci": [
+      -0.005458814567977395,
+      0.006280419762300012
+    ],
+    "all_order_conversion_p": 0.8908904988649905,
+    "pre_launch_orders_per_user_free": 3.40757417764717,
+    "pre_launch_orders_per_user_control": 3.4141230504257964,
+    "pre_launch_orders_test": {
+      "difference": -0.006548872778626258,
+      "ci_low": -0.0648290719398331,
+      "ci_high": 0.051731326382580586,
+      "p_value": 0.8256813902954211
+    },
+    "pre_launch_gmv_test": {
+      "difference": -11.131187025850522,
+      "ci_low": -46.188276875840394,
+      "ci_high": 23.92590282413935,
+      "p_value": 0.5337231001392788
+    },
+    "night_aov_free": 473.89300512317936,
+    "night_aov_control": 474.33802610329616,
+    "night_aov_test": {
+      "difference": -0.44502098011690805,
+      "ci_low": -6.44798170561656,
+      "ci_high": 5.557939745382744,
+      "p_value": 0.8844623442198324
+    },
+    "frequency_test": {
+      "difference": 0.12920655986349416,
+      "ci_low": 0.06352837967175258,
+      "ci_high": 0.19488474005523576,
+      "p_value": 0.00011548372926808859
+    },
+    "variable_margin_per_user_test": {
+      "difference": -14.446381110587367,
+      "ci_low": -20.578826403930567,
+      "ci_high": -8.313935817244168,
+      "p_value": 3.899585162131613e-06
+    },
+    "city_randomization_p": 0.4924894781041237
+  },
+  "night_cm_by_city": [
+    {
+      "city": "Hyderabad",
+      "night_orders": 5061,
+      "night_cm_per_order": -54.673071803991306
+    },
+    {
+      "city": "Gurugram",
+      "night_orders": 5239,
+      "night_cm_per_order": -53.487669784309986
+    },
+    {
+      "city": "Mumbai",
+      "night_orders": 8973,
+      "night_cm_per_order": -12.339003098183438
+    },
+    {
+      "city": "Bengaluru",
+      "night_orders": 10070,
+      "night_cm_per_order": -4.6924387288977165
+    }
+  ],
+  "net_gmv_by_city": [
+    {
+      "city": "Bengaluru",
+      "gross_gmv": 32768928.7,
+      "refund_gmv": -645156.96,
+      "delivered_orders": 58749,
+      "net_gmv": 32123771.74
+    },
+    {
+      "city": "Mumbai",
+      "gross_gmv": 29750190.0,
+      "refund_gmv": -586162.51,
+      "delivered_orders": 53326,
+      "net_gmv": 29164027.49
+    },
+    {
+      "city": "Gurugram",
+      "gross_gmv": 17351666.92,
+      "refund_gmv": -334294.26,
+      "delivered_orders": 31009,
+      "net_gmv": 17017372.66
+    },
+    {
+      "city": "Hyderabad",
+      "gross_gmv": 17133019.82,
+      "refund_gmv": -317167.3,
+      "delivered_orders": 30642,
+      "net_gmv": 16815852.52
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+zippto_raw/
+*.pyc
+
+# Additional exclusions
+*.pyo
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db

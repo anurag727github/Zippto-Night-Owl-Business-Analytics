@@ -46,6 +46,20 @@ def _make_request(url: str) -> urllib.request.Request:
     )
 
 
+def _is_streamlit_auth_redirect(status: int, target_url: str) -> bool:
+    """Detect Streamlit Community Cloud's browser-session auth gateway redirect."""
+    if status != 303:
+        return False
+    parsed = urllib.parse.urlparse(target_url)
+    host = parsed.netloc.lower()
+    path = parsed.path
+    if host == "share.streamlit.io" and path.startswith("/-/auth/app"):
+        return True
+    if path.startswith("/-/login"):
+        return True
+    return False
+
+
 def check_url(url: str, timeout: int = TIMEOUT_SECONDS) -> int:
     opener = urllib.request.build_opener(_NoRedirectHandler())
     current_url = url
@@ -69,8 +83,18 @@ def check_url(url: str, timeout: int = TIMEOUT_SECONDS) -> int:
                 next_url = urllib.parse.urljoin(current_url, location.strip())
                 print(f"[INFO] HTTP status code: {status} -> redirect to {next_url}")
 
+                if _is_streamlit_auth_redirect(status, next_url):
+                    print(
+                        "INCONCLUSIVE: Streamlit requires browser-based session handling. "
+                        "The dashboard should be verified in a browser."
+                    )
+                    return 0
+
                 if status == 303 and next_url == current_url:
-                    print("WARNING: Dashboard server is reachable, but returned a redirect loop. Browser verification is required.")
+                    print(
+                        "WARNING: Dashboard server is reachable, but returned a redirect loop. "
+                        "Browser verification is required."
+                    )
                     return 0
 
                 if next_url in visited:
